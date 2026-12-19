@@ -57,3 +57,22 @@ This repository is listed in the [TRTT Voyage public Spider Web directory](https
 - **Canonical public registry:** [public-spider-web-graph.json](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json).
 
 This directory link does not assert a runtime, API, package, shared-data, deployment, or automated workflow integration. Implementation, external validation, production readiness, indexing, and search ranking are not established by this listing. This repository retains its own source history, purpose, licence, and technical boundaries.
+
+
+## Agent Operations Lead — PLAN_ONLY Task Contract
+
+> **Repo Name:** TRTT-VOYAGE/TRTT-Spider-Agent-Engine  
+> **Job:** Agent Operations Lead — validates bounded task envelopes for downstream planning. This contract does not claim a deployed agent runtime.  
+> **Connects To:** GUP / Spider Web through documented portfolio references only; no runtime, API, or shared-data dependency is verified.  
+> **Input:** Caller-supplied PLAN_ONLY task envelope, repository-relative scope paths, acceptance-check IDs, and evidence metadata.  
+> **Output:** Deterministic PASS/BLOCK validation result; no task or requested action is executed.  
+> **Rule:** [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) · [GUP + Six-Hub Authorization](https://github.com/TRTT-VOYAGE/TheRules/pull/238).
+
+The first Agent Operations slice is a local, offline task-envelope validator. It accepts only the documented contract, rejects unknown fields and unsafe paths, requires execution to remain disabled, and blocks every requested side-effect action.
+
+- Contract: [Agent Operations Contract](docs/AGENT-OPERATIONS-CONTRACT.md)
+- Python validator: [agent_ops/task_contract.py](agent_ops/task_contract.py)
+- JSON Schema: [agent-task-envelope.schema.json](schemas/agent-task-envelope.schema.json)
+- Tests: [tests/test_task_contract.py](tests/test_task_contract.py)
+
+**Evidence boundary:** PASS means the caller-supplied envelope satisfies this local contract. It does not independently verify repository visibility, allowlist membership, evidence provenance, digest correspondence, authorization, or live integrations. No network, GitHub API, credentials, workflow dispatch, repository mutation, or agent execution is performed.

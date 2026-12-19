@@ -1,0 +1,38 @@
+name: Agent Operations Contract
+
+on:
+  pull_request:
+    paths:
+      - "README.md"
+      - "agent_ops/**"
+      - "schemas/agent-task-envelope.schema.json"
+      - "tests/**"
+      - "docs/AGENT-OPERATIONS-CONTRACT.md"
+      - ".github/workflows/agent-ops-contract.yml"
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "agent_ops/**"
+      - "schemas/agent-task-envelope.schema.json"
+      - "tests/**"
+      - "docs/AGENT-OPERATIONS-CONTRACT.md"
+      - ".github/workflows/agent-ops-contract.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python sources
+        run: python -m compileall -q agent_ops tests
+      - name: Validate JSON Schema syntax
+        run: python -m json.tool schemas/agent-task-envelope.schema.json
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests -v
