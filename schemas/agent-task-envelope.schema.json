@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/agent-task-envelope.schema.json",
+  "title": "TRTT Spider Agent Engine — PLAN_ONLY Task Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "owner", "target_repository", "mode", "execution_authorized", "scope", "evidence", "requested_actions"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "task_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"},
+    "owner": {"type": "string", "const": "ABU TAHER"},
+    "target_repository": {"type": "string", "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"},
+    "mode": {"type": "string", "const": "PLAN_ONLY"},
+    "execution_authorized": {"type": "boolean", "const": false},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paths", "acceptance_checks"],
+      "properties": {
+        "paths": {
+          "type": "array", "minItems": 1, "maxItems": 25, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(/|$))(?!.*\\\\)(?!~)[A-Za-z0-9_./-]+$"}
+        },
+        "acceptance_checks": {
+          "type": "array", "minItems": 1, "maxItems": 25, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array", "minItems": 1, "maxItems": 25,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["evidence_id", "sha256", "asserted_verified"],
+        "properties": {
+          "evidence_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "asserted_verified": {"type": "boolean", "const": true}
+        }
+      }
+    },
+    "requested_actions": {"type": "array", "maxItems": 0}
+  }
+}
