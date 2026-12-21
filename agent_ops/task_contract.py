@@ -14,6 +14,7 @@ from typing import Any
 CONTRACT_VERSION = "1.0.0"
 _ID_RE = re.compile(r"^[A-Z0-9][A-Z0-9._:-]{0,63}$")
 _REPOSITORY_RE = re.compile(r"^TRTT-VOYAGE/[A-Za-z0-9_.-]+$")
+_REPO_PATH_RE = re.compile(r"^[A-Za-z0-9_./-]+$")
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 _TOP_LEVEL_KEYS = {
@@ -35,16 +36,18 @@ def _is_unique_string_list(value: Any, *, max_items: int, pattern: re.Pattern[st
 
 
 def _safe_repo_path(value: Any) -> bool:
-    if not isinstance(value, str) or not value or value.strip() != value:
+    """Match the JSON Schema path character set and reject ambiguous paths."""
+    if not isinstance(value, str) or not value.strip() or value.strip() != value:
         return False
-    if value.startswith(("/", "\\")) or "\\" in value:
+    if _REPO_PATH_RE.fullmatch(value) is None:
+        return False
+    if value.startswith(("~", "/", "\\")):
         return False
     path = PurePosixPath(value)
     parts = value.split("/")
     return (
         path.as_posix() == value
         and all(part not in ("", ".", "..") for part in parts)
-        and not value.startswith("~")
     )
 
 
