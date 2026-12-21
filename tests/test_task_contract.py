@@ -88,6 +88,37 @@ class TaskContractTests(unittest.TestCase):
         self.assertIn("SCOPE_PATHS_INVALID",
                       validate_task_envelope(payload)["reasons"])
 
+    def test_paths_must_match_schema_character_set(self):
+        invalid_paths = [
+            "folder name/file.py",
+            "folder/naïve.py",
+            "C:/Windows/system.ini",
+            "folder/file:name.py",
+            "folder/file\tname.py",
+            "folder//file.py",
+            "folder/./file.py",
+            "folder/../file.py",
+            "~/.ssh/config",
+            "/etc/passwd",
+            r"folder\\file.py",
+        ]
+        for path in invalid_paths:
+            with self.subTest(path=path):
+                payload = valid_payload()
+                payload["scope"]["paths"] = [path]
+                result = validate_task_envelope(payload)
+                self.assertEqual(result["decision"], "BLOCK")
+                self.assertIn("SCOPE_PATHS_INVALID", result["reasons"])
+
+    def test_normalized_repository_relative_paths_are_accepted(self):
+        payload = valid_payload()
+        payload["scope"]["paths"] = [
+            "agent_ops/task_contract.py",
+            "docs/AGENT-OPERATIONS-CONTRACT.md",
+            "tests/test_task_contract.py",
+        ]
+        self.assertEqual(validate_task_envelope(payload)["decision"], "PASS")
+
     def test_duplicate_paths_and_acceptance_checks_are_rejected(self):
         payload = valid_payload()
         payload["scope"]["paths"].append(payload["scope"]["paths"][0])
