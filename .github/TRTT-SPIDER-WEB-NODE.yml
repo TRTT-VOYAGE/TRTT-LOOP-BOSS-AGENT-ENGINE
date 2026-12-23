@@ -1,0 +1,24 @@
+schema_version: "1.0.0"
+node_id: "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE"
+owner: "TRTT-VOYAGE"
+human_owner: "ABU TAHER"
+visibility: "public"
+spider_web:
+  role: "repository-spoke"
+  control_plane: "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
+  fleet_registry_pr: 603
+  discovery_status: "REPOSITORY_SEARCH_VERIFIED"
+  node_manifest_status: "PROPOSED_IN_THIS_PULL_REQUEST"
+  technical_edge_status: "NOT_RUNTIME_TESTED"
+repository_purpose: "Agent-engine repository within the TRTT LOOP BOSS and Spider Web architecture."
+operating_contract:
+  append_only: true
+  deletion_zero: true
+  owner_review_required: true
+  no_credential_exchange: true
+  no_runtime_activation: true
+  preserve_repository_ownership_and_release_process: true
+validation:
+  metadata_source: "repository README reviewed for this change"
+  workflow_status: "PENDING"
+  integration_status: "NOT_YET_MERGED_OR_RUNTIME_TESTED"
