@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "DKLP-0010",
+  "batch_id": "DKLP-BATCH-02-2026-12-25",
+  "generation": 1,
+  "parent_task_id": "DKLP-0009",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+    "repository_id": 1492811942,
+    "visibility": "public",
+    "fork": false,
+    "archived": false,
+    "default_branch": "main",
+    "observed_base_sha": "591d88af9259280ec2939327d17e622e29a6e962"
+  },
+  "preflight": {
+    "readme": "PASS",
+    "repository_instructions": "No AGENTS.md, CONTRIBUTING.md or SECURITY.md found in repository tree",
+    "license_file": "No LICENSE/LICENCE/COPYING file found; no third-party code copied",
+    "open_pull_requests": [],
+    "workflow_files": [
+      ".github/workflows/agent-ops-contract.yml"
+    ],
+    "workflow_execution": "NOT_TESTED",
+    "source_paths_reviewed": [
+      "agent_ops/task_contract.py",
+      "schemas/agent-task-envelope.schema.json",
+      "tests/test_task_contract.py"
+    ],
+    "scope": "Record the agent-envelope validator boundary and exact repository onboarding evidence; keep PLAN_ONLY validation distinct from agent execution."
+  },
+  "spider_web": {
+    "node_manifest_path": ".github/TRTT-SPIDER-WEB-NODE.yml",
+    "node_manifest_status": "PRESENT_ON_MAIN",
+    "relationship": "scope_member_and_portfolio_listing_only",
+    "technical_edge_status": "NOT_VERIFIED",
+    "runtime_api_database_deployment": "NOT_TESTED"
+  },
+  "change": {
+    "purpose": "Add a repository-local, evidence-backed First-Step Gate record for the Agent Engine node.",
+    "third_party_code_added": false,
+    "credentials_or_secrets_added": false,
+    "workflow_dispatch": false,
+    "production_deployment": false,
+    "merge_authority": "OWNER_ONLY",
+    "rollback": "Revert this PR commit; no data migration or runtime state is changed."
+  }
+}
