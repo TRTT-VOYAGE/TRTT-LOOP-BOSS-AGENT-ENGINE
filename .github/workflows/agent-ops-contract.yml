@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "README.md"
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.py"
+      - "tests/test_spider_web_node.py"
       - "agent_ops/**"
       - "schemas/agent-task-envelope.schema.json"
       - "tests/**"
@@ -36,3 +39,7 @@ jobs:
         run: python -m json.tool schemas/agent-task-envelope.schema.json
       - name: Run offline unit tests
         run: python -m unittest discover -s tests -v
+      - name: Validate Spider Web node manifest lifecycle
+        run: python scripts/validate_spider_web_node.py
+      - name: Run Spider Web node manifest regression tests
+        run: python -m unittest discover -s tests -p "test_spider_web_node.py" -v
