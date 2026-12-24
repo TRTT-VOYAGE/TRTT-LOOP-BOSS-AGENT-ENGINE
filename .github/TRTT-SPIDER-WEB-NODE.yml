@@ -8,7 +8,7 @@ spider_web:
   control_plane: "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
   fleet_registry_pr: 603
   discovery_status: "REPOSITORY_SEARCH_VERIFIED"
-  node_manifest_status: "PROPOSED_IN_THIS_PULL_REQUEST"
+  node_manifest_status: "PRESENT_ON_MAIN"
   technical_edge_status: "NOT_RUNTIME_TESTED"
 repository_purpose: "Agent-engine repository within the TRTT LOOP BOSS and Spider Web architecture."
 operating_contract:
@@ -19,6 +19,6 @@ operating_contract:
   no_runtime_activation: true
   preserve_repository_ownership_and_release_process: true
 validation:
-  metadata_source: "repository README reviewed for this change"
-  workflow_status: "PENDING"
-  integration_status: "NOT_YET_MERGED_OR_RUNTIME_TESTED"
+  metadata_source: "repository README and existing main-branch node manifest read-back"
+  workflow_status: "CONFIGURED_RESULTS_TRACKED_PER_COMMIT"
+  integration_status: "PUBLIC_NAVIGATION_ONLY; RUNTIME_API_DATABASE_AND_DEPLOYMENT_LINKS_NOT_VERIFIED"
