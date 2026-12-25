@@ -19,6 +19,6 @@ operating_contract:
   no_runtime_activation: true
   preserve_repository_ownership_and_release_process: true
 validation:
-  metadata_source: "repository README and existing main-branch node manifest read-back"
+  metadata_source: "README, agent task-envelope contract, tests and spider-web/first-step-gate.json"
   workflow_status: "CONFIGURED_RESULTS_TRACKED_PER_COMMIT"
   integration_status: "PUBLIC_NAVIGATION_ONLY; RUNTIME_API_DATABASE_AND_DEPLOYMENT_LINKS_NOT_VERIFIED"
