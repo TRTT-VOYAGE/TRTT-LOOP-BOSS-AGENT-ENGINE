@@ -1,0 +1,29 @@
+name: Bridge documentation smoke
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "MY-HUB.md"
+      - ".github/workflows/bridge-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bridge-documentation:
+    name: Validate MY-HUB bridge record
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+      - name: Validate required bridge references
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s MY-HUB.md
+          grep -Fq "Mother #682" MY-HUB.md
+          grep -Fq "pull/682" MY-HUB.md
+          grep -Fq "Team Bridge" MY-HUB.md
+          grep -Fq "Hub Bridge" MY-HUB.md
+          echo "PASS: MY-HUB.md contains the Mother, Team Bridge and Hub Bridge references."
